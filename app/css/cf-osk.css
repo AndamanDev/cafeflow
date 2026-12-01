@@ -1,0 +1,72 @@
+/* ══════════════════════════════════════════════════════════
+   CafeFlow — แป้นพิมพ์ลอยบนจอ (js/cf-osk.js)
+   ปุ่มใหญ่พอสำหรับนิ้ว (สูง ≥ 48px) · ต้องอยู่เหนือ .login-overlay (z-index 9999)
+   ══════════════════════════════════════════════════════════ */
+.cf-osk {
+    position: fixed; z-index: 10050;
+    width: min(760px, calc(100vw - 16px));
+    background: #1f2937; color: #fff;
+    border: 1px solid rgba(255,255,255,.12); border-radius: 16px;
+    box-shadow: 0 20px 50px rgba(0,0,0,.55);
+    padding: 0 10px 10px;
+    user-select: none; -webkit-user-select: none;
+    touch-action: none;
+}
+.cf-osk[hidden] { display: none; }
+.cf-osk.is-dragging { opacity: .9; }
+
+.cf-osk-bar {
+    display: flex; align-items: center; justify-content: space-between;
+    height: 40px; cursor: grab;
+}
+.cf-osk.is-dragging .cf-osk-bar { cursor: grabbing; }
+.cf-osk-grip { font-size: 12px; color: rgba(255,255,255,.45); letter-spacing: .5px; }
+.cf-osk-x {
+    width: 36px; height: 32px; border: none; border-radius: 8px;
+    background: rgba(255,255,255,.08); color: #fff; font-size: 16px; cursor: pointer;
+}
+
+.cf-osk-keys { display: flex; flex-direction: column; gap: 6px; }
+.cf-osk-row  { display: flex; gap: 6px; justify-content: center; }
+.cf-osk-key {
+    flex: 1 1 0; min-width: 0; height: 52px;
+    border: none; border-radius: 10px;
+    background: #374151; color: #fff;
+    font-size: 20px; font-family: inherit; font-weight: 500;
+    cursor: pointer;
+    box-shadow: 0 2px 0 rgba(0,0,0,.35);
+    transition: background .08s, transform .08s;
+}
+.cf-osk-key:active { background: #4b5563; transform: translateY(1px); box-shadow: none; }
+.cf-osk-key.is-fn  { background: #4b5563; font-size: 15px; font-weight: 600; }
+.cf-osk-key.is-on  { background: var(--purple, #16a34a); }
+
+.cf-osk-key.k-bksp  { flex-grow: 1.6; font-size: 22px; }
+.cf-osk-key.k-enter { flex-grow: 1.8; background: var(--purple, #16a34a); }
+.cf-osk-key.k-shift { flex-grow: 1.4; font-size: 22px; }
+.cf-osk-key.k-space { flex-grow: 6; }
+.cf-osk-key.k-sym,
+.cf-osk-key.k-abc,
+.cf-osk-key.k-close { flex-grow: 1.6; }
+
+@media (max-width: 560px) {
+    .cf-osk { padding: 0 6px 6px; }
+    .cf-osk-keys, .cf-osk-row { gap: 4px; }
+    .cf-osk-key { height: 44px; font-size: 17px; }
+    .cf-osk-key.is-fn { font-size: 13px; }
+}
+
+/* แป้นพิมพ์เปิดอยู่ → ดันการ์ดล็อกอินขึ้นบนจอ ไม่ให้แป้นพิมพ์ทับช่องกรอก */
+body.cf-osk-open .login-overlay { align-items: flex-start; overflow-y: auto; }
+body.cf-osk-open .login-card    { margin-top: 8px; }
+
+/* ปุ่มเปิด/ปิดแป้นพิมพ์ บนการ์ดล็อกอิน */
+.login-osk-btn {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    width: 100%; margin-top: 10px; padding: 11px;
+    background: transparent; color: rgba(255,255,255,.7);
+    border: 1px dashed rgba(255,255,255,.2); border-radius: 10px;
+    font-size: 14px; font-family: inherit; cursor: pointer;
+}
+.login-osk-btn:hover { background: rgba(255,255,255,.05); color: #fff; }
+.login-osk-btn[aria-pressed="true"] { border-style: solid; color: #fff; background: rgba(255,255,255,.08); }

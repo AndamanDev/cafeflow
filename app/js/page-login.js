@@ -52,7 +52,26 @@ const LoginPage = {
                      document.getElementById('loginPass').value);
     },
 
+    /** แป้นพิมพ์ลอยบนจอ — Enter ที่ช่องชื่อผู้ใช้ = ไปช่องรหัสผ่าน, ที่ช่องรหัสผ่าน = เข้าสู่ระบบ */
+    initOsk() {
+        if (!window.CFOsk) return;
+        const user = document.getElementById('loginUser');
+        const pass = document.getElementById('loginPass');
+        CFOsk.attach([user, pass], {
+            onEnter(el) {
+                if (el === user) { pass.focus(); return; }
+                CFOsk.hide();
+                pass.form.requestSubmit();
+            },
+        });
+        const btn = document.getElementById('oskBtn');
+        document.addEventListener('cf-osk', (e) => {
+            if (btn) btn.setAttribute('aria-pressed', String(e.detail.open));
+        });
+    },
+
     boot() {
+        this.initOsk();
         // หมดเวลาเข้าสู่ระบบระหว่างเปิดหน้าค้าง (CFAuth.toLogin('expired')) — ล็อกอินแล้วกลับหน้าเดิม
         if (new URLSearchParams(location.search).get('reason') === 'expired') {
             const err = document.getElementById('loginError');
