@@ -1,0 +1,11 @@
+# ข้อมูลสลิปจริง + ผลเทรน ห้ามขึ้น repo (สลิปมีชื่อ/เลขบัญชีลูกค้า)
+dataset/images/*
+dataset/raw_slips/*
+dataset/*.txt
+models/checkpoints/*
+models/onnx/*
+.venv/
+__pycache__/
+!.gitkeep
+
+models/base/*
